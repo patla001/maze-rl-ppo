@@ -1,0 +1,78 @@
+{
+  "config": {
+    "algo": "ppo",
+    "size": 9,
+    "train_seeds": 1000,
+    "reward": "shaped",
+    "loop_penalty": false,
+    "visit_channel": true,
+    "steps": 2000000,
+    "n_envs": 8,
+    "seed": 0,
+    "eval_freq": 50000,
+    "test_sizes": [
+      11,
+      15
+    ],
+    "name": "gen_1000_s0",
+    "out": "runs",
+    "resume": true
+  },
+  "train_time_s": 523.1,
+  "test_stochastic": {
+    "success_rate": 0.93,
+    "wall_hit_rate": 0.0020209443321697594,
+    "path_ratio": 2.187176863924837,
+    "path_ratio_median": 1.0,
+    "mean_steps": 43.544
+  },
+  "train_stochastic": {
+    "success_rate": 0.976,
+    "wall_hit_rate": 0.001694915254237288,
+    "path_ratio": 1.742818078371132,
+    "path_ratio_median": 1.0,
+    "mean_steps": 24.78
+  },
+  "test11x11_stochastic": {
+    "success_rate": 0.88,
+    "wall_hit_rate": 0.0032502935749035397,
+    "path_ratio": 2.6642900629561073,
+    "path_ratio_median": 1.0816666666666666,
+    "mean_steps": 95.376
+  },
+  "test15x15_stochastic": {
+    "success_rate": 0.704,
+    "wall_hit_rate": 0.0044865558247764465,
+    "path_ratio": 2.9206703207086093,
+    "path_ratio_median": 1.147244805781391,
+    "mean_steps": 322.742
+  },
+  "test_deterministic": {
+    "success_rate": 0.796,
+    "wall_hit_rate": 0.016778257072538175,
+    "path_ratio": 1.1175096439539365,
+    "path_ratio_median": 1.0,
+    "mean_steps": 75.574
+  },
+  "train_deterministic": {
+    "success_rate": 0.878,
+    "wall_hit_rate": 0.012622441666003027,
+    "path_ratio": 1.1151777372976648,
+    "path_ratio_median": 1.0,
+    "mean_steps": 50.228
+  },
+  "test11x11_deterministic": {
+    "success_rate": 0.662,
+    "wall_hit_rate": 0.005416361304507146,
+    "path_ratio": 1.1012871175951335,
+    "path_ratio_median": 1.0,
+    "mean_steps": 174.656
+  },
+  "test15x15_deterministic": {
+    "success_rate": 0.472,
+    "wall_hit_rate": 0.0072272274732973615,
+    "path_ratio": 1.0926099719491904,
+    "path_ratio_median": 1.0,
+    "mean_steps": 488.154
+  }
+}

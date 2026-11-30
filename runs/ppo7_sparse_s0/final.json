@@ -1,0 +1,49 @@
+{
+  "config": {
+    "algo": "ppo",
+    "size": 7,
+    "train_seeds": 0,
+    "reward": "sparse",
+    "loop_penalty": false,
+    "visit_channel": false,
+    "steps": 300000,
+    "n_envs": 8,
+    "seed": 0,
+    "eval_freq": 50000,
+    "test_sizes": [
+      9
+    ],
+    "name": "ppo7_sparse_s0",
+    "out": "runs",
+    "resume": false
+  },
+  "train_time_s": 70.6,
+  "test_stochastic": {
+    "success_rate": 0.852,
+    "wall_hit_rate": 0.018870002569844706,
+    "path_ratio": 4.308473685938474,
+    "path_ratio_median": 2.0,
+    "mean_steps": 54.478
+  },
+  "test9x9_stochastic": {
+    "success_rate": 0.712,
+    "wall_hit_rate": 0.01401658492602358,
+    "path_ratio": 7.2250224509430465,
+    "path_ratio_median": 4.178571428571429,
+    "mean_steps": 146.398
+  },
+  "test_deterministic": {
+    "success_rate": 0.336,
+    "wall_hit_rate": 0.0058841417059449595,
+    "path_ratio": 1.0,
+    "path_ratio_median": 1.0,
+    "mean_steps": 131.54
+  },
+  "test9x9_deterministic": {
+    "success_rate": 0.104,
+    "wall_hit_rate": 0.0022212441718128927,
+    "path_ratio": 1.0,
+    "path_ratio_median": 1.0,
+    "mean_steps": 290.828
+  }
+}

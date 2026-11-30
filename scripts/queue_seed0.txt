@@ -1,0 +1,2 @@
+--size 9 --train-seeds 0 --reward shaped --steps 1000000 --test-sizes 11 15 --name rew_shaped_s0 --seed 0
+--size 9 --train-seeds 0 --reward sparse --steps 1000000 --test-sizes 11 15 --name rew_sparse_s0 --seed 0

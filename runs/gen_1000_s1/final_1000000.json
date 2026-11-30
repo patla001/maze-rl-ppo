@@ -1,0 +1,77 @@
+{
+  "config": {
+    "algo": "ppo",
+    "size": 9,
+    "train_seeds": 1000,
+    "reward": "shaped",
+    "loop_penalty": false,
+    "visit_channel": true,
+    "steps": 1000000,
+    "n_envs": 8,
+    "seed": 1,
+    "eval_freq": 50000,
+    "test_sizes": [
+      11,
+      15
+    ],
+    "name": "gen_1000_s1",
+    "out": "runs"
+  },
+  "train_time_s": 272.5,
+  "test_stochastic": {
+    "success_rate": 0.842,
+    "wall_hit_rate": 0.015174697133110938,
+    "path_ratio": 3.301498805654646,
+    "path_ratio_median": 1.3333333333333333,
+    "mean_steps": 79.738
+  },
+  "train_stochastic": {
+    "success_rate": 0.84,
+    "wall_hit_rate": 0.015131153252700215,
+    "path_ratio": 3.4201854999186634,
+    "path_ratio_median": 1.3693181818181817,
+    "mean_steps": 80.364
+  },
+  "test11x11_stochastic": {
+    "success_rate": 0.726,
+    "wall_hit_rate": 0.013510740183335614,
+    "path_ratio": 4.051209970015939,
+    "path_ratio_median": 1.5714285714285714,
+    "mean_steps": 175.416
+  },
+  "test15x15_stochastic": {
+    "success_rate": 0.56,
+    "wall_hit_rate": 0.009494170938970434,
+    "path_ratio": 4.553789779156599,
+    "path_ratio_median": 1.6666666666666667,
+    "mean_steps": 455.648
+  },
+  "test_deterministic": {
+    "success_rate": 0.564,
+    "wall_hit_rate": 0.016974179739358965,
+    "path_ratio": 1.0863766036689428,
+    "path_ratio_median": 1.0,
+    "mean_steps": 147.636
+  },
+  "train_deterministic": {
+    "success_rate": 0.546,
+    "wall_hit_rate": 0.01211607433974568,
+    "path_ratio": 1.0699015984395726,
+    "path_ratio_median": 1.0,
+    "mean_steps": 153.35
+  },
+  "test11x11_deterministic": {
+    "success_rate": 0.348,
+    "wall_hit_rate": 0.014734320611829875,
+    "path_ratio": 1.0738667464751017,
+    "path_ratio_median": 1.0,
+    "mean_steps": 320.612
+  },
+  "test15x15_deterministic": {
+    "success_rate": 0.22,
+    "wall_hit_rate": 0.010085374791656644,
+    "path_ratio": 1.047780431792422,
+    "path_ratio_median": 1.0,
+    "mean_steps": 706.766
+  }
+}

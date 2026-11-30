@@ -1,0 +1,18 @@
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 10 --seed 0 --name gen_10_s0
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 100 --seed 0 --name gen_100_s0
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 1000 --seed 0 --name gen_1000_s0
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 0 --seed 0 --name visit_shaped_s0
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 10 --seed 1 --name gen_10_s1
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 100 --seed 1 --name gen_100_s1
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 1000 --seed 1 --name gen_1000_s1
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 0 --seed 1 --name visit_shaped_s1
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 10 --seed 2 --name gen_10_s2
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 100 --seed 2 --name gen_100_s2
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 1000 --seed 2 --name gen_1000_s2
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --train-seeds 0 --seed 2 --name visit_shaped_s2
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward sparse --train-seeds 0 --seed 0 --name visit_sparse_s0
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --loop-penalty --train-seeds 0 --seed 0 --name visit_loop_s0
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward sparse --train-seeds 0 --seed 1 --name visit_sparse_s1
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --loop-penalty --train-seeds 0 --seed 1 --name visit_loop_s1
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward sparse --train-seeds 0 --seed 2 --name visit_sparse_s2
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --resume --reward shaped --loop-penalty --train-seeds 0 --seed 2 --name visit_loop_s2

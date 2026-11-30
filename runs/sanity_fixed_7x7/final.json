@@ -1,0 +1,45 @@
+{
+  "config": {
+    "algo": "ppo",
+    "size": 7,
+    "train_seeds": 1,
+    "reward": "sparse",
+    "loop_penalty": false,
+    "steps": 60000,
+    "n_envs": 8,
+    "seed": 0,
+    "eval_freq": 10000,
+    "test_sizes": [],
+    "name": "sanity_fixed_7x7",
+    "out": "runs"
+  },
+  "train_time_s": 18.4,
+  "test_stochastic": {
+    "success_rate": 0.164,
+    "wall_hit_rate": 0.7873501981395238,
+    "path_ratio": 4.149925210291063,
+    "path_ratio_median": 1.3333333333333333,
+    "mean_steps": 167.054
+  },
+  "train_stochastic": {
+    "success_rate": 1.0,
+    "wall_hit_rate": 0.0,
+    "path_ratio": 1.0,
+    "path_ratio_median": 1.0,
+    "mean_steps": 7.0
+  },
+  "test_deterministic": {
+    "success_rate": 0.088,
+    "wall_hit_rate": 0.9482081053924305,
+    "path_ratio": 1.0,
+    "path_ratio_median": 1.0,
+    "mean_steps": 179.14
+  },
+  "train_deterministic": {
+    "success_rate": 1.0,
+    "wall_hit_rate": 0.0,
+    "path_ratio": 1.0,
+    "path_ratio_median": 1.0,
+    "mean_steps": 7.0
+  }
+}

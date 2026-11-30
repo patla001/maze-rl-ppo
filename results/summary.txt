@@ -1,0 +1,28 @@
+big11            n=3 testS=0.862±0.030/pr3.57 testD=0.521±0.051/pr1.08 test15x15S=0.718±0.027/pr3.77 test9x9S=0.933±0.013/pr2.69
+big15            n=3 testS=0.733±0.002/pr4.51 testD=0.348±0.014/pr1.07 test11x11S=0.865±0.005/pr4.26 test9x9S=0.942±0.005/pr2.89
+big15_last       n=3 testS=0.983±0.013/pr2.89 testD=0.901±0.046/pr1.95 test11x11S=0.991±0.007/pr2.04 test9x9S=0.997±0.001/pr1.73
+cur15            n=3 testS=0.740±0.024/pr4.65 testD=0.306±0.020/pr1.06 test11x11S=0.889±0.013/pr3.82 test9x9S=0.944±0.020/pr3.17
+dqn_base         n=3 testS=0.311±0.054/pr6.85 testD=0.193±0.007/pr1.00 test11x11S=0.221±0.015/pr10.35 test15x15S=0.073±0.007/pr20.28
+dqn_visit        n=3 testS=0.792±0.025/pr2.89 testD=0.683±0.029/pr1.10 test11x11S=0.726±0.009/pr2.93 test15x15S=0.557±0.010/pr3.44
+gen_10           n=3 trainS=0.667±0.340/pr1.00 testS=0.322±0.216/pr6.94 testD=0.203±0.167/pr1.06 test11x11S=0.249±0.183/pr7.02 test15x15S=0.161±0.133/pr9.00
+gen_100          n=3 trainS=0.997±0.005/pr1.02 testS=0.787±0.017/pr2.73 testD=0.586±0.029/pr1.18 test11x11S=0.680±0.006/pr2.85 test15x15S=0.472±0.031/pr3.51
+gen_1000         n=3 trainS=0.959±0.015/pr2.13 testS=0.924±0.006/pr2.59 testD=0.748±0.038/pr1.13 test11x11S=0.858±0.020/pr2.99 test15x15S=0.692±0.023/pr3.34
+lstm_shaped      n=3 testS=0.807±0.256/pr3.66 testD=0.664±0.378/pr1.58 test11x11S=0.727±0.302/pr4.96 test15x15S=0.589±0.302/pr8.65
+ppo7_shaped      n=1 testS=0.912±0.000/pr4.15 testD=0.350±0.000/pr1.00 test9x9S=0.710±0.000/pr6.58
+ppo7_sparse      n=1 testS=0.852±0.000/pr4.31 testD=0.336±0.000/pr1.00 test9x9S=0.712±0.000/pr7.23
+rew_loop         n=3 testS=0.675±0.035/pr5.21 testD=0.210±0.027/pr1.00 test11x11S=0.524±0.042/pr6.52 test15x15S=0.330±0.030/pr11.05
+rew_shaped       n=3 testS=0.666±0.003/pr4.63 testD=0.240±0.013/pr1.00 test11x11S=0.498±0.010/pr6.36 test15x15S=0.330±0.009/pr11.18
+rew_sparse       n=3 testS=0.662±0.015/pr4.78 testD=0.215±0.042/pr1.00 test11x11S=0.489±0.001/pr6.66 test15x15S=0.297±0.021/pr11.74
+sanity_fixed_7x7 n=1 trainS=1.000±0.000/pr1.00 testS=0.164±0.000/pr4.15 testD=0.088±0.000/pr1.00
+visit_loop       n=3 testS=0.939±0.016/pr2.89 testD=0.718±0.012/pr1.14 test11x11S=0.871±0.029/pr3.46 test15x15S=0.699±0.023/pr3.93
+visit_loop_last  n=3 testS=0.997±0.001/pr1.76 testD=0.957±0.006/pr1.38 test11x11S=0.993±0.005/pr2.15 test15x15S=0.951±0.019/pr3.61
+visit_shaped     n=3 testS=0.881±0.042/pr2.74 testD=0.643±0.059/pr1.13 test11x11S=0.811±0.040/pr3.79 test15x15S=0.655±0.039/pr3.46
+visit_sparse     n=3 testS=0.615±0.409/pr6.18 testD=0.435±0.307/pr1.07 test11x11S=0.537±0.374/pr3.31 test15x15S=0.425±0.299/pr2.84
+
+held-out success by test grid size (mean over seeds, sampled actions)
+  visit_loop   (trained 9x9) 9x9=0.939  11x11=0.871  15x15=0.699
+  visit_loop_last (trained 9x9) 9x9=0.997  11x11=0.993  15x15=0.951
+  big11        (trained 11x11) 9x9=0.933  11x11=0.862  15x15=0.718
+  big15        (trained 15x15) 9x9=0.942  11x11=0.865  15x15=0.733
+  cur15        (trained 15x15) 9x9=0.944  11x11=0.889  15x15=0.740
+  big15_last   (trained 15x15) 9x9=0.997  11x11=0.991  15x15=0.983

@@ -1,0 +1,100 @@
+{
+  "random": {
+    "7x7": {
+      "success_rate": 0.56,
+      "wall_hit_rate": 0.5304178325525828,
+      "path_ratio": 13.3921967566164,
+      "path_ratio_median": 10.25,
+      "mean_steps": 127.228
+    },
+    "9x9": {
+      "success_rate": 0.482,
+      "wall_hit_rate": 0.5166975641302005,
+      "path_ratio": 16.81853967408638,
+      "path_ratio_median": 13.25,
+      "mean_steps": 231.95
+    },
+    "11x11": {
+      "success_rate": 0.382,
+      "wall_hit_rate": 0.5075571906283394,
+      "path_ratio": 19.64369572153882,
+      "path_ratio_median": 16.625,
+      "mean_steps": 376.198
+    },
+    "15x15": {
+      "success_rate": 0.258,
+      "wall_hit_rate": 0.5050707978473274,
+      "path_ratio": 24.417229172772146,
+      "path_ratio_median": 19.31578947368421,
+      "mean_steps": 765.56
+    }
+  },
+  "tabular_q": {
+    "7x7": {
+      "trained_maze": {
+        "success_rate": 1.0,
+        "wall_hit_rate": 0.0,
+        "path_ratio": 1.0,
+        "path_ratio_median": 1.0,
+        "mean_steps": 7.0
+      },
+      "test": {
+        "success_rate": 0.148,
+        "wall_hit_rate": 0.9301123301051829,
+        "path_ratio": 1.434539897039897,
+        "path_ratio_median": 1.0,
+        "mean_steps": 167.898
+      },
+      "curve_success_last100": 1.0,
+      "episodes_to_first_success": 0
+    },
+    "9x9": {
+      "trained_maze": {
+        "success_rate": 1.0,
+        "wall_hit_rate": 0.0,
+        "path_ratio": 1.0,
+        "path_ratio_median": 1.0,
+        "mean_steps": 13.0
+      },
+      "test": {
+        "success_rate": 0.032,
+        "wall_hit_rate": 0.9823582610467856,
+        "path_ratio": 1.7204748376623376,
+        "path_ratio_median": 1.0,
+        "mean_steps": 314.028
+      },
+      "curve_success_last100": 1.0,
+      "episodes_to_first_success": 3
+    }
+  },
+  "wall_follower": {
+    "7x7": {
+      "success_rate": 1.0,
+      "wall_hit_rate": 0.0,
+      "path_ratio": 2.009541247641248,
+      "path_ratio_median": 1.3333333333333333,
+      "mean_steps": 11.876
+    },
+    "9x9": {
+      "success_rate": 1.0,
+      "wall_hit_rate": 0.0,
+      "path_ratio": 2.5116093062119527,
+      "path_ratio_median": 1.5108695652173914,
+      "mean_steps": 22.612
+    },
+    "11x11": {
+      "success_rate": 1.0,
+      "wall_hit_rate": 0.0,
+      "path_ratio": 2.8990855459432168,
+      "path_ratio_median": 1.5714285714285714,
+      "mean_steps": 35.994
+    },
+    "15x15": {
+      "success_rate": 1.0,
+      "wall_hit_rate": 0.0,
+      "path_ratio": 3.434515388146448,
+      "path_ratio_median": 1.8435972629521016,
+      "mean_steps": 74.446
+    }
+  }
+}

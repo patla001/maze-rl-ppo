@@ -1,0 +1,28 @@
+--size 15 --steps 5000000 --test-sizes 9 11 --visit-channel --last-action --reward shaped --loop-penalty --train-seeds 0 --seed 0 --name big15_last_s0
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --last-action --reward shaped --loop-penalty --train-seeds 0 --seed 0 --name visit_loop_last_s0
+--size 15 --steps 5000000 --test-sizes 9 11 --visit-channel --last-action --reward shaped --loop-penalty --train-seeds 0 --seed 1 --name big15_last_s1
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --last-action --reward shaped --loop-penalty --train-seeds 0 --seed 1 --name visit_loop_last_s1
+--size 15 --steps 5000000 --test-sizes 9 11 --visit-channel --last-action --reward shaped --loop-penalty --train-seeds 0 --seed 2 --name big15_last_s2
+--size 9 --steps 2000000 --test-sizes 11 15 --visit-channel --last-action --reward shaped --loop-penalty --train-seeds 0 --seed 2 --name visit_loop_last_s2
+--size 11 --steps 3000000 --test-sizes 9 15 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 0 --name big11_s0
+--size 15 --steps 5000000 --test-sizes 9 11 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 0 --name big15_s0
+--size 15 --curriculum 7 9 11 --steps 5000000 --test-sizes 9 11 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 0 --name cur15_s0
+--size 11 --steps 3000000 --test-sizes 9 15 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 1 --name big11_s1
+--size 15 --steps 5000000 --test-sizes 9 11 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 1 --name big15_s1
+--size 15 --curriculum 7 9 11 --steps 5000000 --test-sizes 9 11 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 1 --name cur15_s1
+--size 11 --steps 3000000 --test-sizes 9 15 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 2 --name big11_s2
+--size 15 --steps 5000000 --test-sizes 9 11 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 2 --name big15_s2
+--size 15 --curriculum 7 9 11 --steps 5000000 --test-sizes 9 11 --visit-channel --reward shaped --loop-penalty --train-seeds 0 --seed 2 --name cur15_s2
+--size 9 --steps 2000000 --test-sizes 11 15 --algo rppo --reward shaped --train-seeds 0 --seed 0 --name lstm_shaped_s0
+--size 9 --steps 2000000 --test-sizes 11 15 --algo rppo --reward shaped --train-seeds 0 --seed 1 --name lstm_shaped_s1
+--size 9 --steps 2000000 --test-sizes 11 15 --algo rppo --reward shaped --train-seeds 0 --seed 2 --name lstm_shaped_s2
+--size 9 --steps 1000000 --test-sizes 11 15 --reward shaped --train-seeds 0 --seed 1 --name rew_shaped_s1
+--size 9 --steps 1000000 --test-sizes 11 15 --reward shaped --train-seeds 0 --seed 2 --name rew_shaped_s2
+--size 9 --steps 1000000 --test-sizes 11 15 --reward sparse --train-seeds 0 --seed 1 --name rew_sparse_s1
+--size 9 --steps 1000000 --test-sizes 11 15 --reward sparse --train-seeds 0 --seed 2 --name rew_sparse_s2
+--size 9 --steps 1000000 --test-sizes 11 15 --reward shaped --loop-penalty --train-seeds 0 --seed 1 --name rew_loop_s1
+--size 9 --steps 1000000 --test-sizes 11 15 --reward shaped --loop-penalty --train-seeds 0 --seed 2 --name rew_loop_s2
+--size 9 --steps 1000000 --test-sizes 11 15 --visit-channel --algo dqn --reward shaped --train-seeds 0 --seed 1 --name dqn_visit_s1
+--size 9 --steps 1000000 --test-sizes 11 15 --visit-channel --algo dqn --reward shaped --train-seeds 0 --seed 2 --name dqn_visit_s2
+--size 9 --steps 1000000 --test-sizes 11 15 --algo dqn --reward shaped --train-seeds 0 --seed 1 --name dqn_base_s1
+--size 9 --steps 1000000 --test-sizes 11 15 --algo dqn --reward shaped --train-seeds 0 --seed 2 --name dqn_base_s2

@@ -1,0 +1,78 @@
+{
+  "config": {
+    "algo": "ppo",
+    "size": 9,
+    "train_seeds": 100,
+    "reward": "shaped",
+    "loop_penalty": false,
+    "visit_channel": true,
+    "steps": 2000000,
+    "n_envs": 8,
+    "seed": 1,
+    "eval_freq": 50000,
+    "test_sizes": [
+      11,
+      15
+    ],
+    "name": "gen_100_s1",
+    "out": "runs",
+    "resume": true
+  },
+  "train_time_s": 545.2,
+  "test_stochastic": {
+    "success_rate": 0.782,
+    "wall_hit_rate": 0.021031428014468584,
+    "path_ratio": 2.9807263199218688,
+    "path_ratio_median": 1.0,
+    "mean_steps": 92.338
+  },
+  "train_stochastic": {
+    "success_rate": 0.99,
+    "wall_hit_rate": 0.0006997900629811056,
+    "path_ratio": 1.0169907491888917,
+    "path_ratio_median": 1.0,
+    "mean_steps": 14.29
+  },
+  "test11x11_stochastic": {
+    "success_rate": 0.688,
+    "wall_hit_rate": 0.04048843889598829,
+    "path_ratio": 3.1503722105982668,
+    "path_ratio_median": 1.1039136302294197,
+    "mean_steps": 183.114
+  },
+  "test15x15_stochastic": {
+    "success_rate": 0.494,
+    "wall_hit_rate": 0.016532967715812558,
+    "path_ratio": 3.535141634529202,
+    "path_ratio_median": 1.3478260869565217,
+    "mean_steps": 498.882
+  },
+  "test_deterministic": {
+    "success_rate": 0.56,
+    "wall_hit_rate": 0.04636568002997377,
+    "path_ratio": 1.1872312788199566,
+    "path_ratio_median": 1.0,
+    "mean_steps": 149.464
+  },
+  "train_deterministic": {
+    "success_rate": 1.0,
+    "wall_hit_rate": 0.0,
+    "path_ratio": 1.0088538087299697,
+    "path_ratio_median": 1.0,
+    "mean_steps": 11.14
+  },
+  "test11x11_deterministic": {
+    "success_rate": 0.46,
+    "wall_hit_rate": 0.04517740832168456,
+    "path_ratio": 1.1059874529505556,
+    "path_ratio_median": 1.0,
+    "mean_steps": 268.984
+  },
+  "test15x15_deterministic": {
+    "success_rate": 0.258,
+    "wall_hit_rate": 0.0261698995702652,
+    "path_ratio": 1.0979820440832406,
+    "path_ratio_median": 1.0,
+    "mean_steps": 673.904
+  }
+}

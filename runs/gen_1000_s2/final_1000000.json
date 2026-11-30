@@ -1,0 +1,78 @@
+{
+  "config": {
+    "algo": "ppo",
+    "size": 9,
+    "train_seeds": 1000,
+    "reward": "shaped",
+    "loop_penalty": false,
+    "visit_channel": true,
+    "steps": 1000000,
+    "n_envs": 8,
+    "seed": 2,
+    "eval_freq": 50000,
+    "test_sizes": [
+      11,
+      15
+    ],
+    "name": "gen_1000_s2",
+    "out": "runs",
+    "resume": false
+  },
+  "train_time_s": 273.6,
+  "test_stochastic": {
+    "success_rate": 0.908,
+    "wall_hit_rate": 0.013445485248199834,
+    "path_ratio": 3.8657974516959537,
+    "path_ratio_median": 1.2857142857142858,
+    "mean_steps": 62.772
+  },
+  "train_stochastic": {
+    "success_rate": 0.914,
+    "wall_hit_rate": 0.007000556118944028,
+    "path_ratio": 3.7173394916149927,
+    "path_ratio_median": 1.25,
+    "mean_steps": 61.138
+  },
+  "test11x11_stochastic": {
+    "success_rate": 0.802,
+    "wall_hit_rate": 0.008280544271795018,
+    "path_ratio": 3.997822785409555,
+    "path_ratio_median": 1.4285714285714286,
+    "mean_steps": 140.812
+  },
+  "test15x15_stochastic": {
+    "success_rate": 0.638,
+    "wall_hit_rate": 0.007309184993531695,
+    "path_ratio": 4.213337462413736,
+    "path_ratio_median": 1.5,
+    "mean_steps": 401.96
+  },
+  "test_deterministic": {
+    "success_rate": 0.626,
+    "wall_hit_rate": 0.014561751752372681,
+    "path_ratio": 1.1450910944295603,
+    "path_ratio_median": 1.0,
+    "mean_steps": 128.968
+  },
+  "train_deterministic": {
+    "success_rate": 0.608,
+    "wall_hit_rate": 0.004756596060943887,
+    "path_ratio": 1.1494378933985498,
+    "path_ratio_median": 1.0,
+    "mean_steps": 134.55
+  },
+  "test11x11_deterministic": {
+    "success_rate": 0.5,
+    "wall_hit_rate": 0.00750457060284056,
+    "path_ratio": 1.1035364332543136,
+    "path_ratio_median": 1.0,
+    "mean_steps": 250.514
+  },
+  "test15x15_deterministic": {
+    "success_rate": 0.302,
+    "wall_hit_rate": 0.0027101037825125996,
+    "path_ratio": 1.081759019189069,
+    "path_ratio_median": 1.0,
+    "mean_steps": 636.138
+  }
+}
