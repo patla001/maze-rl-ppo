@@ -9,20 +9,23 @@ import numpy as np
 
 from .maze_gen import MOVES, WALL
 
+# Direction lookups for actions 0 up, 1 down, 2 left, 3 right.
 RIGHT = {0: 3, 3: 1, 1: 2, 2: 0}      # up -> right -> down -> left -> up
 LEFT = {v: k for k, v in RIGHT.items()}
 BACK = {0: 1, 1: 0, 2: 3, 3: 2}
 
 
 def wall_follower_action(env):
+    """Right-hand rule: try right, then straight, then left, then turn back."""
     h = env.heading if env.heading is not None else 0
     r, c = env.pos
     for a in (RIGHT[h], h, LEFT[h], BACK[h]):
         dr, dc = MOVES[a]
         if env.grid[r + dr, c + dc] != WALL:
             return a
-    return h
+    return h       # unreachable in a valid maze (every cell has an open neighbor)
 
 
 def wall_follower_act_fn():
+    """Wall-follower as an act_fn for evaluate()."""
     return lambda obs, envs: np.array([wall_follower_action(e) for e in envs])

@@ -1,3 +1,8 @@
+"""maze_rl: procedurally generated maze environment and helpers for the PPO project.
+
+Importing the package also registers the environment with Gymnasium, so
+`gymnasium.make("RandomMaze-v0", size=9)` works anywhere.
+"""
 from gymnasium.envs.registration import register
 
 from .env import MazeEnv

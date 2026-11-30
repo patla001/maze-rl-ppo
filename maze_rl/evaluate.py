@@ -17,7 +17,7 @@ def evaluate(act_fn, maze_seeds, env_kwargs, rng_seed=0, keep_envs=False):
     keep_envs=True also returns the finished envs (trails etc.) under "envs".
     """
     kw = dict(env_kwargs)
-    kw.pop("seeds", None)
+    kw.pop("seeds", None)          # each env gets its maze through reset(options=...)
     envs = [MazeEnv(**kw) for _ in maze_seeds]
     obs = np.stack([e.reset(seed=rng_seed + i, options={"maze_seed": s})[0]
                     for i, (e, s) in enumerate(zip(envs, maze_seeds))])
@@ -27,6 +27,7 @@ def evaluate(act_fn, maze_seeds, env_kwargs, rng_seed=0, keep_envs=False):
     steps = np.zeros(n, dtype=np.int32)
     walls = np.zeros(n, dtype=np.int32)
     shortest = np.array([e.shortest for e in envs])
+    # Step all unfinished episodes together until every maze is solved or timed out.
     while active.any():
         idx = np.flatnonzero(active)
         acts = act_fn(obs[idx], [envs[i] for i in idx])
@@ -38,6 +39,7 @@ def evaluate(act_fn, maze_seeds, env_kwargs, rng_seed=0, keep_envs=False):
                 success[i] = term
                 steps[i] = info["steps"]
                 walls[i] = info["wall_hits"]
+    # path ratio = steps taken / shortest path, only over solved mazes (1.0 = optimal)
     ratio = steps[success] / shortest[success] if success.any() else np.array([np.nan])
     return {
         "success_rate": float(success.mean()),
@@ -51,6 +53,10 @@ def evaluate(act_fn, maze_seeds, env_kwargs, rng_seed=0, keep_envs=False):
 
 
 def sb3_act_fn(model, deterministic):
+    """Wrap a Stable-Baselines3 model as an act_fn for evaluate().
+
+    deterministic=True takes the most likely action (greedy); False samples from the policy.
+    """
     if is_recurrent(model):
         return recurrent_act_fn(model, deterministic)
 
@@ -61,6 +67,7 @@ def sb3_act_fn(model, deterministic):
 
 
 def is_recurrent(model):
+    """True for sb3-contrib RecurrentPPO (LSTM) models."""
     return hasattr(model.policy, "lstm_hidden_state_shape")
 
 
@@ -74,20 +81,23 @@ def recurrent_act_fn(model, deterministic):
     zeros = np.zeros((n_layers, hidden), dtype=np.float32)
 
     def act(obs, envs):
+        # gather each env's saved LSTM state (zeros at the start of an episode)
         starts = np.array([getattr(e, "_lstm_state", None) is None for e in envs])
         h = np.stack([(e._lstm_state[0] if not s else zeros) for e, s in zip(envs, starts)], axis=1)
         c = np.stack([(e._lstm_state[1] if not s else zeros) for e, s in zip(envs, starts)], axis=1)
         a, (h, c) = model.predict(obs, state=(h, c), episode_start=starts, deterministic=deterministic)
-        for i, e in enumerate(envs):
+        for i, e in enumerate(envs):          # store the new state back on each env
             e._lstm_state = (h[:, i], c[:, i])
         return a
     return act
 
 
 def random_act_fn(seed=0):
+    """Baseline: uniformly random actions."""
     rng = np.random.default_rng(seed)
     return lambda obs, envs: rng.integers(4, size=len(obs))
 
 
 def summary(res):
+    """Keep only the scalar metrics (drop per-maze arrays and envs) so the result is JSON-friendly."""
     return {k: v for k, v in res.items() if not isinstance(v, np.ndarray) and k != "envs"}

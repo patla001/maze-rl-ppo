@@ -9,6 +9,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
+# 1. Python environment (created once, reused afterwards)
 if [ ! -d .venv ]; then
   python3 -m venv .venv
   . .venv/bin/activate
@@ -17,14 +18,16 @@ if [ ! -d .venv ]; then
 else
   . .venv/bin/activate
 fi
-python -m pytest -q tests
+python -m pytest -q tests             # 2. sanity-check the code before training
 
 python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
+# 3. train every configuration in queue_final.txt
 JOBS=${1:-$(( $(nproc) - 1 ))}
 mkdir -p runs results/failures
 echo "running scripts/queue_final.txt with $JOBS parallel jobs"
 bash scripts/run_queue.sh scripts/queue_final.txt "$JOBS"
 
+# 4. baselines, summary tables, figures, failure analysis and demo GIF
 python scripts/baselines.py          # random, tabular Q, wall-follower (reference for 15x15)
 python scripts/summarize.py | tee results/summary.txt
 

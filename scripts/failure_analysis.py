@@ -32,12 +32,14 @@ COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 
 
 def episode_record(env, success):
+    """Summarize one finished episode and label it success / goal_seen / looping / wandering."""
     trail = env.trail
     cells = set(trail)
     n_open = int((env.grid == OPEN).sum())
     gr, gc = env.goal
+    # the goal was in the 5x5 view at some point along the trail
     goal_seen = any(max(abs(r - gr), abs(c - gc)) <= env.view // 2 for r, c in trail)
-    coverage = len(cells) / n_open
+    coverage = len(cells) / n_open          # fraction of the maze the agent explored
     if success:
         kind = "success"
     elif goal_seen:
@@ -52,6 +54,7 @@ def episode_record(env, success):
 
 
 def replay_gif(model, env_kwargs, maze_seed, deterministic, path, max_frames=400):
+    """Re-run the agent on one maze and save the episode as an animated GIF."""
     env = MazeEnv(**env_kwargs)
     act = sb3_act_fn(model, deterministic)
     obs, _ = env.reset(seed=maze_seed, options={"maze_seed": maze_seed})
@@ -82,6 +85,7 @@ def main():
     report = {"run": name, "config": cfg, "results": {}}
 
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    # For each test size, evaluate with sampled and greedy actions and classify every episode.
     for i, n in enumerate(sizes):
         kw = dict(env_kwargs, size=n)
         for det in (False, True):
@@ -92,6 +96,7 @@ def main():
                      for k in ("success", "goal_seen", "looping", "wandering")}
             short = np.array([r["shortest"] for r in recs])
             succ = np.array([r["success"] for r in recs], dtype=float)
+            # success rate within 5 bins of optimal path length (equal-count quantile bins)
             edges = np.unique(np.quantile(short, np.linspace(0, 1, 6)))
             bins = np.clip(np.digitize(short, edges[1:-1]), 0, len(edges) - 2)
             by_len = [{"path_len_lo": int(edges[b]), "path_len_hi": int(edges[b + 1]),
@@ -100,7 +105,7 @@ def main():
             report["results"][tag] = {"outcome_fractions": kinds, "success_by_path_length": by_len,
                                       "episodes": recs}
             print(f"{name} {tag:22s} " + "  ".join(f"{k}={v:.3f}" for k, v in kinds.items()))
-            if not det:
+            if not det:              # plot the sampled-action curve, and save GIFs of a few failures
                 mids = [(b["path_len_lo"] + b["path_len_hi"]) / 2 for b in by_len]
                 ax.plot(mids, [b["success_rate"] for b in by_len], marker="o", markersize=6,
                         lw=2, color=COLORS[i % 4], label=f"{n}x{n}")

@@ -12,11 +12,13 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np               # noqa: E402
 
 os.makedirs("results", exist_ok=True)
+# Group runs by name without the seed suffix, e.g. visit_loop_s0/s1/s2 -> visit_loop.
 groups = defaultdict(list)
 for f in sorted(glob.glob("runs/*/final.json")):
     name = os.path.basename(os.path.dirname(f))
     groups[re.sub(r"_s\d+$", "", name)].append((name, json.load(open(f))))
 
+# Mean and standard deviation over seeds of every metric, for every evaluation in final.json.
 METRICS = ("success_rate", "wall_hit_rate", "path_ratio", "path_ratio_median")
 summary = {}
 for g, runs in groups.items():
@@ -33,6 +35,7 @@ json.dump(summary, open("results/summary.json", "w"), indent=2)
 
 
 def curves(group):
+    """Load curve.csv of every seed in a group as dicts of numpy arrays."""
     out = []
     for f in sorted(glob.glob(f"runs/{group}_s*/curve.csv")) or sorted(glob.glob(f"runs/{group}/curve.csv")):
         rows = list(csv.DictReader(open(f)))
@@ -42,6 +45,7 @@ def curves(group):
 
 
 def plot(groups_labels, key, fname, title, ylabel="success rate (100 held-out mazes)"):
+    """One learning-curve figure: mean over seeds, shaded band = min to max."""
     plt.figure(figsize=(7, 4))
     for g, lab in groups_labels:
         cs = curves(g)
@@ -64,6 +68,7 @@ def plot(groups_labels, key, fname, title, ylabel="success rate (100 held-out ma
     plt.close()
 
 
+# ---------------------------------------------------------------- figures in the report
 plot([("gen_10", "10 mazes"), ("gen_100", "100 mazes"), ("gen_1000", "1,000 mazes"),
       ("visit_shaped", "unlimited")], "test_success", "gen_test_curves.png",
      "Generalization: held-out success vs training-set size (9x9)")
@@ -86,6 +91,8 @@ plot([("big15", "trained on 15x15"), ("cur15", "curriculum 7 -> 9 -> 11 -> 15"),
 plot([("ppo7_sparse", "sparse"), ("ppo7_shaped", "shaped")], "test_success", "ppo_7x7.png",
      "First PPO runs, 7x7, no visit channel")
 
+# ---------------------------------------------------------------- text summary (results/summary.txt)
+# S = sampled actions, D = greedy actions, pr = mean path ratio
 for g in sorted(summary):
     s = summary[g]
     line = [f"{g:16s} n={s['n_seeds']}"]

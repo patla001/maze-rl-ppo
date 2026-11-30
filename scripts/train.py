@@ -17,6 +17,7 @@ import time
 import numpy as np
 import torch
 
+# make the maze_rl package importable when running the script from the repo root
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from sb3_contrib import RecurrentPPO                                     # noqa: E402
 from stable_baselines3 import DQN, PPO                                   # noqa: E402
@@ -51,13 +52,17 @@ class EvalLogger(BaseCallback):
         self.rows = []
 
     def _on_step(self):
+        """Called by SB3 after every vectorized env step."""
+        # record the outcome of every training episode that just ended
         for info in self.locals["infos"]:
             if "episode" in info:
                 self.ep_success.append(info.get("is_success", False))
                 self.stage_success.append(info.get("is_success", False))
+        # curriculum: move to the next maze size once the agent is good enough at this one
         if (self.stage < len(self.stages) - 1 and len(self.stage_success) >= 200
                 and np.mean(self.stage_success[-200:]) >= self.threshold):
             self.set_stage(self.stage + 1)
+        # periodic evaluation on held-out mazes -> one row of curve.csv
         if self.num_timesteps >= self.next:
             self.next += self.freq
             act = sb3_act_fn(self.model, deterministic=False)
@@ -77,12 +82,14 @@ class EvalLogger(BaseCallback):
         return True
 
     def set_stage(self, stage):
+        """Switch every training env to the maze size of curriculum stage `stage`."""
         self.stage, self.stage_success = stage, []
         self.training_env.env_method("set_size", self.stages[stage])
         print(f"[curriculum] t={self.num_timesteps:,}: training size -> {self.stages[stage]}", flush=True)
 
 
 def main():
+    # ---------------------------------------------------------------- arguments
     p = argparse.ArgumentParser()
     p.add_argument("--algo", choices=["ppo", "rppo", "dqn"], default="ppo")
     p.add_argument("--size", type=int, default=7)
@@ -106,12 +113,13 @@ def main():
                    help="continue a finished run in runs/<name> up to --steps total")
     a = p.parse_args()
 
-    torch.set_num_threads(1)
+    torch.set_num_threads(1)     # several runs share the machine; one thread each is faster overall
     # GPU by default when the node has one (CILogon cluster); falls back to CPU otherwise.
     device = ("cuda" if torch.cuda.is_available() else "cpu") if a.device == "auto" else a.device
     print(f"device: {device}", flush=True)
     out = os.path.join(a.out, a.name)
     os.makedirs(out, exist_ok=True)
+    # --resume: keep the old final.json (renamed) and continue training the saved model
     prev_time = 0.0
     if a.resume:
         prev = json.load(open(os.path.join(out, "final.json")))
@@ -119,13 +127,16 @@ def main():
             print("already trained to", prev["config"]["steps"]); return
         prev_time = prev["train_time_s"]
         os.replace(os.path.join(out, "final.json"), os.path.join(out, f"final_{prev['config']['steps']}.json"))
+    # ---------------------------------------------------------------- environments
     pool = train_seeds(a.train_seeds) if a.train_seeds > 0 else None
     env_kwargs = dict(size=a.size, seeds=pool, reward_mode=a.reward, loop_penalty=a.loop_penalty,
                       visit_channel=a.visit_channel, last_action=a.last_action)
+    # curriculum stages, smallest first and always ending at the target size
     stages = sorted(set(a.curriculum) - {a.size}) + [a.size]
     venv = make_vec_env(MazeEnv, n_envs=a.n_envs, seed=a.seed,
                         env_kwargs=dict(env_kwargs, size=stages[0]))
 
+    # ---------------------------------------------------------------- model
     if a.resume:
         model = ALGOS[a.algo].load(os.path.join(out, "model"), env=venv, device=device)
     elif a.algo == "ppo":
@@ -141,15 +152,17 @@ def main():
                              ent_coef=0.01, policy_kwargs=RPPO_POLICY_KWARGS, seed=a.seed,
                              tensorboard_log=os.path.join(a.out, "tb"), verbose=0, device=device)
     else:
+        # DQN: replay buffer + target network; epsilon decays over the first 30% of training
         model = DQN("MlpPolicy", venv, learning_rate=1e-4, buffer_size=200_000,
                     learning_starts=10_000, batch_size=128, train_freq=4, gradient_steps=2,
                     target_update_interval=2_000, exploration_fraction=0.3,
                     exploration_final_eps=0.05, gamma=0.99, policy_kwargs=DQN_POLICY_KWARGS,
                     seed=a.seed, tensorboard_log=os.path.join(a.out, "tb"), verbose=0, device=device)
 
+    # ---------------------------------------------------------------- training
     cb = EvalLogger(env_kwargs, pool, a.eval_freq, os.path.join(out, "curve.csv"),
                     stages=stages, threshold=a.curriculum_threshold)
-    if a.resume:
+    if a.resume:                 # reload the learning curve and the curriculum stage
         with open(os.path.join(out, "curve.csv")) as f:
             cb.rows = [{k: float(v) for k, v in r.items() if v != ""} for r in csv.DictReader(f)]
         cb.next = int(cb.rows[-1]["timesteps"]) + a.eval_freq

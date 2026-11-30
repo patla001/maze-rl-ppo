@@ -48,6 +48,8 @@ def carve_maze(n, rng):
     """Randomized DFS (recursive backtracker) on an n x n grid, n odd."""
     assert n % 2 == 1 and n >= 5, "maze size must be odd and >= 5"
     grid = np.ones((n, n), dtype=np.int8)
+    # Rooms sit at odd coordinates (2i+1, 2j+1); the even rows/columns between them are walls
+    # that get knocked down to form corridors.
     rooms = (n - 1) // 2
     visited = np.zeros((rooms, rooms), dtype=bool)
     cur = (int(rng.integers(rooms)), int(rng.integers(rooms)))
@@ -55,6 +57,7 @@ def carve_maze(n, rng):
     grid[2 * cur[0] + 1, 2 * cur[1] + 1] = OPEN
     stack = [cur]
     while stack:
+        # look at the current room's unvisited neighbors; backtrack if there are none
         i, j = stack[-1]
         nbrs = [(i + di, j + dj) for di, dj in MOVES
                 if 0 <= i + di < rooms and 0 <= j + dj < rooms and not visited[i + di, j + dj]]
@@ -81,6 +84,7 @@ def generate_maze(n, seed, min_goal_dist=None):
     rng = np.random.default_rng(seed)
     grid = carve_maze(n, rng)
     open_cells = np.argwhere(grid == OPEN)
+    # Resample the start until some cell is far enough away to be the goal.
     while True:
         start = tuple(int(x) for x in open_cells[rng.integers(len(open_cells))])
         dist = bfs_distances(grid, start)

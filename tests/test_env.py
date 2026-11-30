@@ -1,3 +1,7 @@
+"""Unit tests for the maze environment, maze generator and baselines.
+
+Run with:  python -m pytest -q tests
+"""
 import numpy as np
 from gymnasium.utils.env_checker import check_env
 
@@ -5,10 +9,12 @@ from maze_rl import TEST_SEEDS, MazeEnv, bfs_distances, generate_maze, train_see
 
 
 def test_gymnasium_api():
+    """The env follows the Gymnasium API (spaces, reset/step signatures, dtypes)."""
     check_env(MazeEnv(size=7), skip_render_check=True)
 
 
 def test_every_maze_solvable_and_deterministic():
+    """Every maze is solvable, the goal is far enough away, and a seed always gives the same maze."""
     for n in (7, 9, 11, 15):
         for s in range(200):
             g, start, goal, sp = generate_maze(n, s)
@@ -20,10 +26,12 @@ def test_every_maze_solvable_and_deterministic():
 
 
 def test_train_test_disjoint():
+    """Training maze seeds never overlap the held-out test seeds."""
     assert not set(train_seeds(1000)) & set(TEST_SEEDS)
 
 
 def test_wall_bump_and_observation():
+    """Walking into a wall keeps the agent in place and costs at least -1."""
     env = MazeEnv(size=7)
     obs, _ = env.reset(options={"maze_seed": 3})
     assert obs.shape == env.observation_space.shape
@@ -55,6 +63,7 @@ def test_shaping_is_potential_based():
 
 
 def test_wall_follower_always_solves_perfect_mazes():
+    """The right-hand rule solves every perfect maze (the baseline's guarantee)."""
     from maze_rl.evaluate import evaluate
     from maze_rl.wall_follower import wall_follower_act_fn
     for n in (9, 15):
@@ -63,6 +72,7 @@ def test_wall_follower_always_solves_perfect_mazes():
 
 
 def test_last_action_observation():
+    """With last_action=True the last 4 observation entries are a one-hot of the heading."""
     from maze_rl import MazeEnv
     env = MazeEnv(size=9, visit_channel=True, last_action=True)
     obs, _ = env.reset(options={"maze_seed": 3})

@@ -10,8 +10,10 @@ from maze_rl.tabular import TabularQ                         # noqa: E402
 from maze_rl.wall_follower import wall_follower_act_fn       # noqa: E402
 
 os.makedirs("runs", exist_ok=True)
+# results[agent]["NxN"] = metrics on the 500 held-out mazes
 out = {"random": {}, "tabular_q": {}, "wall_follower": {}}
 
+# Random agent and wall-follower need no training: evaluate them at every size.
 for n in (7, 9, 11, 15):
     kw = dict(size=n)
     out["random"][f"{n}x{n}"] = summary(evaluate(random_act_fn(0), TEST_SEEDS, kw))
@@ -20,6 +22,8 @@ for n in (7, 9, 11, 15):
     print("wall follower", n, out["wall_follower"][f"{n}x{n}"]["success_rate"],
           "path ratio", round(out["wall_follower"][f"{n}x{n}"]["path_ratio"], 2))
 
+# Tabular Q-learning: train on a single maze (seed 0), then test on its training maze
+# and on the held-out mazes to show that memorization does not transfer.
 for n in (7, 9):
     kw = dict(size=n, reward_mode="sparse")
     agent = TabularQ(n, seed=0)
