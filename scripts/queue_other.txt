@@ -1,0 +1,2 @@
+--size 7 --train-seeds 1 --reward sparse --steps 60000 --eval-freq 10000 --seed 0 --name sanity_fixed_7x7
+--size 9 --steps 1000000 --test-sizes 11 15 --reward shaped --loop-penalty --train-seeds 0 --seed 0 --name rew_loop_s0

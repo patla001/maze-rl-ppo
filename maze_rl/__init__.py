@@ -2,7 +2,13 @@
 
 Importing the package also registers the environment with Gymnasium, so
 `gymnasium.make("RandomMaze-v0", size=9)` works anywhere.
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
+
+__author__ = "Ania Lobsinger, Arturo Gourentchik, Ezer Patlan"
+__credits__ = ["Ania Lobsinger", "Arturo Gourentchik", "Ezer Patlan"]
 from gymnasium.envs.registration import register
 
 from .env import MazeEnv

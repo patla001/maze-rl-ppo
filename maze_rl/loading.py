@@ -1,4 +1,8 @@
-"""Load a finished run (model + the env settings it was trained with)."""
+"""Load a finished run (model + the env settings it was trained with).
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
+"""
 import json
 import os
 

@@ -1,6 +1,9 @@
 """Unit tests for the maze environment, maze generator and baselines.
 
 Run with:  python -m pytest -q tests
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 import numpy as np
 from gymnasium.utils.env_checker import check_env

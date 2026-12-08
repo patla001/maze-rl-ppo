@@ -2,6 +2,9 @@
 
 Runs one env per maze seed in lock-step so the policy is queried on a whole
 batch at once (much faster than one predict() call per env step).
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 import numpy as np
 

@@ -16,6 +16,9 @@ Rewards (proposal Section 2):
   + potential-based distance shaping, Phi(s) = -0.1 * BFS distance to goal,
     F = gamma*Phi(s') - Phi(s)  (~ +0.1 per step closer)      ("shaped")
   + optional -0.05 for moving onto one of the last 10 cells    (loop_penalty)
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 from collections import deque
 

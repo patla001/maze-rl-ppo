@@ -1,4 +1,8 @@
-"""Aggregate runs/*/final.json over seeds -> results/summary.json + learning-curve PNGs."""
+"""Aggregate runs/*/final.json over seeds -> results/summary.json + learning-curve PNGs.
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
+"""
 import csv
 import glob
 import json

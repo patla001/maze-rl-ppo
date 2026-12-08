@@ -2,6 +2,9 @@
 
 Because the Q-table is indexed by position only, it can memorize a single maze
 but has nothing to transfer to a new layout -- that is the point of this baseline.
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 import numpy as np
 

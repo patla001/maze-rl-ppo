@@ -4,6 +4,9 @@
   python scripts/render_demo.py --run runs/lstm_shaped_s0 --live            # in-class demo
   python scripts/render_demo.py --size 9 --out results/demo_random.gif      # random agent
 --run reads algo / visit channel from the run's final.json, so PPO, LSTM and DQN all work.
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 import argparse
 import os

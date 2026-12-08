@@ -4,6 +4,9 @@ It only uses the 4 cells next to the agent (all inside the 5x5 view) plus its he
 i.e. exactly the information that --last-action gives the learned policy. In a perfect
 maze (ours) it is guaranteed to reach the goal, walking each corridor at most twice,
 so it bounds what a memoryless policy with a heading could achieve.
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 import numpy as np
 

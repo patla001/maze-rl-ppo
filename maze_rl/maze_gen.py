@@ -5,6 +5,9 @@ always wall, so an N x N maze (N odd) has ((N-1)/2)^2 "rooms" connected by
 carved corridors. Every maze is a perfect maze (exactly one path between any
 two open cells), so it is always solvable; BFS is still run to verify that and
 to get the shortest-path length used for evaluation.
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 from collections import deque
 

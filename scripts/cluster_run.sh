@@ -1,4 +1,7 @@
 #!/bin/bash
+# Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+# CS 654 Reinforcement Learning, San Diego State University, Fall 2026
+#
 # Stage 3 runs on the cluster (log in through CILogon, open a terminal, upload/clone this folder).
 #   bash scripts/cluster_run.sh            # uses (cores - 1) parallel jobs
 #   bash scripts/cluster_run.sh 8          # or set the number of parallel jobs

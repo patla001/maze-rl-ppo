@@ -1,4 +1,7 @@
 #!/bin/bash
+# Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+# CS 654 Reinforcement Learning, San Diego State University, Fall 2026
+#
 # usage: bash scripts/run_queue.sh queue.txt [parallel_jobs]
 # Each line of the queue file is one set of train.py arguments; lines run in parallel.
 # A run is skipped if runs/<name>/final.json already exists, so the queue can be restarted.

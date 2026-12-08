@@ -6,6 +6,9 @@ Examples
   python scripts/train.py --algo ppo --size 9 --train-seeds 0 ...   # 0 = unlimited
   python scripts/train.py --algo rppo --size 9 --train-seeds 0 --name lstm_shaped_s0   # LSTM policy
   python scripts/train.py --size 15 --curriculum 7 9 11 --name cur15_s0   # 7 -> 9 -> 11 -> 15
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 import argparse
 import csv

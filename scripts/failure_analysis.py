@@ -9,6 +9,9 @@ For every held-out maze it records the trajectory and classifies each failure:
   * wandering   - goal never seen; explored >= 50% of the maze but not the goal's branch
 Outputs results/failures/<run>.json, a success-vs-path-length plot, and GIFs of
 the first few failures (so you can show them in the presentation).
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
 """
 import argparse
 import json

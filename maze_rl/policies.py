@@ -1,4 +1,8 @@
-"""Small CNN over the 5x5 view, concatenated with position + goal direction."""
+"""Small CNN over the 5x5 view, concatenated with position + goal direction.
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
+"""
 import torch
 from torch import nn
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor

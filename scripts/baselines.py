@@ -1,4 +1,8 @@
-"""Random agent, tabular Q-learning and right-hand wall-follower baselines -> runs/baselines.json"""
+"""Random agent, tabular Q-learning and right-hand wall-follower baselines -> runs/baselines.json
+
+Authors: Ania Lobsinger, Arturo Gourentchik, Ezer Patlan (Group 7)
+CS 654 Reinforcement Learning, San Diego State University, Fall 2026
+"""
 import json
 import os
 import sys
