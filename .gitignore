@@ -8,3 +8,10 @@ __pycache__/
 cluster_run.log
 runs/log_*
 runs/tb/
+demo_output/
+
+# trained models included in the repo (all other model.zip files stay local)
+!runs/visit_loop_s0/model.zip
+!runs/rew_shaped_s0/model.zip
+!runs/big15_last_s0/model.zip
+!runs/lstm_shaped_s0/model.zip

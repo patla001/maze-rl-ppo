@@ -27,9 +27,49 @@ This project studies how well an agent generalizes when it is trained on many ra
 * `results/` and `runs/` contain the results reported in our final paper (learning curves, final evaluations,
   figures and demo GIFs).
 
+## Demo: trained agents on mazes they have never seen
+
+<p align="center">
+  <img src="demo/visit_loop_s0_15x15.gif" width="420" alt="Trained PPO agent solving held-out 15x15 mazes">
+</p>
+
+Our best 9x9-trained PPO agent (visit channel, shaped reward and loop penalty) solving 15x15 mazes, which are
+larger than any maze it saw in training. Red: agent; green: goal; purple: start; light blue: cells visited so
+far; yellow: the 5x5 area the agent can see.
+
+| Demo | GIF | Movie (MP4) |
+| --- | --- | --- |
+| Best agent on held-out 9x9 mazes (solves 4 of 4) | [GIF](demo/visit_loop_s0_9x9.gif) | [MP4](demo/visit_loop_s0_9x9.mp4) |
+| Same agent on larger held-out 15x15 mazes (solves 3 of 3) | [GIF](demo/visit_loop_s0_15x15.gif) | [MP4](demo/visit_loop_s0_15x15.mp4) |
+| Agent **without** memory on the same 9x9 mazes (solves 2 of 4; it loops until time runs out) | [GIF](demo/rew_shaped_s0_9x9.gif) | [MP4](demo/rew_shaped_s0_9x9.mp4) |
+
+To make these yourself with the trained models included in the repository (no training needed), install the
+requirements (section 1) and run:
+
+```bash
+python demo.py                                  # best included model on 4 held-out mazes -> GIF + MP4
+python demo.py --model visit_loop_s0 --size 15  # the 9x9-trained agent on larger 15x15 mazes
+python demo.py --model rew_shaped_s0            # agent without memory, for comparison
+python demo.py --live                           # also play the demo in a window
+python demo.py --list                           # list the included models
+```
+
+The GIF and MP4 are written to `demo_output/`. The MP4 needs [ffmpeg](https://ffmpeg.org/) (the GIF does not).
+
+### Included trained models
+
+| Model (`runs/<name>/model.zip`) | Agent | Held-out success |
+| --- | --- | --- |
+| `visit_loop_s0` | PPO + visit channel + shaped reward + loop penalty, trained on 9x9 | 0.92 (9x9), 0.84 (11x11), 0.67 (15x15) |
+| `rew_shaped_s0` | PPO without memory, shaped reward, trained on 9x9 | 0.67 (9x9), 0.51 (11x11), 0.34 (15x15) |
+
+Success rates are for this seed on the 500 held-out mazes with sampled actions (the paper reports the mean over
+three seeds). Each model folder also holds `final.json` (its settings and full evaluation) and `curve.csv` (learning curve).
+
 ## 1. Installation
 
 Requirements: Python 3.10 to 3.12 (recommended) and about 2 GB of disk space for PyTorch. A GPU is optional.
+On an Intel Mac, PyTorch stops at version 2.2, which needs NumPy 1.x: use `pip install -r requirements.txt "numpy<2"`.
 
 ```bash
 git clone https://github.com/patla001/maze-rl-ppo.git
@@ -75,8 +115,9 @@ Without `--run`, `render_demo.py` shows the random agent.
 
 ## 4. Reproduce the results in the paper
 
-The trained models are not stored in the repository (they are large), but all of their results are. You can
-rebuild the paper's tables and figures from the saved results without training anything:
+Only the models listed in the Demo section are stored in the repository, but the results of all 54 runs are
+(`runs/*/final.json` and `curve.csv`). You can rebuild the paper's tables and figures from these saved results
+without training anything:
 
 ```bash
 python scripts/summarize.py           # reads runs/*/final.json and curve.csv
@@ -146,7 +187,9 @@ tensorboard --logdir runs/tb                                             # train
 | `scripts/baselines.py` | Random, tabular Q-learning and wall-follower baselines |
 | `scripts/summarize.py` | Average results over seeds; make the summary table and plots |
 | `scripts/failure_analysis.py` | Classify failures (goal seen, looping, wandering) and save failure GIFs |
-| `scripts/render_demo.py` | Animated GIF or live window of an agent on held-out mazes |
+| `demo.py` | Demo: a trained agent on held-out mazes, saved as GIF and MP4 |
+| `demo/` | Demo GIFs and movies made with `demo.py` |
+| `scripts/render_demo.py` | Simpler GIF or live window of any run (also the random agent) |
 | `scripts/queue_*.txt`, `run_queue.sh`, `run_extend.sh`, `cluster_run.sh` | The exact list of experiments we ran (one `train.py` command per line) |
 | `tests/test_env.py` | Unit tests |
 | `runs/` | Learning curves and final results of all 54 training runs |
