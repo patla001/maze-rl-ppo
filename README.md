@@ -30,24 +30,27 @@ This project studies how well an agent generalizes when it is trained on many ra
 ## Demo: trained agents on mazes they have never seen
 
 <p align="center">
-  <img src="demo/visit_loop_s0_15x15.gif" width="420" alt="Trained PPO agent solving held-out 15x15 mazes">
+  <img src="demo/big15_last_s0_15x15.gif" width="420" alt="Our best trained PPO agent solving held-out 15x15 mazes">
 </p>
 
-Our best 9x9-trained PPO agent (visit channel, shaped reward and loop penalty) solving 15x15 mazes, which are
-larger than any maze it saw in training. Red: agent; green: goal; purple: start; light blue: cells visited so
-far; yellow: the 5x5 area the agent can see.
+Our best agent (PPO with the visit channel and the heading input, trained on 15x15) solving 15x15 mazes it has
+never seen. It solves 99.4% of the 500 held-out 15x15 mazes. Red: agent; green: goal; purple: start; light blue:
+cells visited so far; yellow: the 5x5 area the agent can see.
 
 | Demo | GIF | Movie (MP4) |
 | --- | --- | --- |
-| Best agent on held-out 9x9 mazes (solves 4 of 4) | [GIF](demo/visit_loop_s0_9x9.gif) | [MP4](demo/visit_loop_s0_9x9.mp4) |
-| Same agent on larger held-out 15x15 mazes (solves 3 of 3) | [GIF](demo/visit_loop_s0_15x15.gif) | [MP4](demo/visit_loop_s0_15x15.mp4) |
+| **Best agent** (visit channel + heading) on held-out 15x15 mazes (solves 4 of 4) | [GIF](demo/big15_last_s0_15x15.gif) | [MP4](demo/big15_last_s0_15x15.mp4) |
+| LSTM agent (learned memory) on held-out 9x9 mazes (solves 4 of 4) | [GIF](demo/lstm_shaped_s0_9x9.gif) | [MP4](demo/lstm_shaped_s0_9x9.mp4) |
+| 9x9-trained agent with the visit channel on held-out 9x9 mazes (solves 4 of 4) | [GIF](demo/visit_loop_s0_9x9.gif) | [MP4](demo/visit_loop_s0_9x9.mp4) |
+| Same 9x9-trained agent on larger held-out 15x15 mazes (solves 3 of 3, with long detours) | [GIF](demo/visit_loop_s0_15x15.gif) | [MP4](demo/visit_loop_s0_15x15.mp4) |
 | Agent **without** memory on the same 9x9 mazes (solves 2 of 4; it loops until time runs out) | [GIF](demo/rew_shaped_s0_9x9.gif) | [MP4](demo/rew_shaped_s0_9x9.mp4) |
 
 To make these yourself with the trained models included in the repository (no training needed), install the
 requirements (section 1) and run:
 
 ```bash
-python demo.py                                  # best included model on 4 held-out mazes -> GIF + MP4
+python demo.py                                  # best model (big15_last_s0) on 4 held-out mazes -> GIF + MP4
+python demo.py --model lstm_shaped_s0           # LSTM agent on 9x9 mazes
 python demo.py --model visit_loop_s0 --size 15  # the 9x9-trained agent on larger 15x15 mazes
 python demo.py --model rew_shaped_s0            # agent without memory, for comparison
 python demo.py --live                           # also play the demo in a window
@@ -60,6 +63,8 @@ The GIF and MP4 are written to `demo_output/`. The MP4 needs [ffmpeg](https://ff
 
 | Model (`runs/<name>/model.zip`) | Agent | Held-out success |
 | --- | --- | --- |
+| **`big15_last_s0`** (best) | PPO + visit channel + heading + shaped reward + loop penalty, trained on 15x15 | 0.998 (9x9), 0.996 (11x11), 0.994 (15x15) |
+| `lstm_shaped_s0` | Recurrent PPO (LSTM, learned memory), shaped reward, trained on 9x9 | 0.990 (9x9), 0.946 (11x11), 0.820 (15x15) |
 | `visit_loop_s0` | PPO + visit channel + shaped reward + loop penalty, trained on 9x9 | 0.92 (9x9), 0.84 (11x11), 0.67 (15x15) |
 | `rew_shaped_s0` | PPO without memory, shaped reward, trained on 9x9 | 0.67 (9x9), 0.51 (11x11), 0.34 (15x15) |
 

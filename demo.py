@@ -31,7 +31,7 @@ from maze_rl.loading import load_run                   # noqa: E402
 
 # Included models, best first. The first one that exists is the default.
 MODELS = {
-    "big15_last_s0": "PPO + visit channel + heading, trained on 15x15 (0.996 on held-out 15x15)",
+    "big15_last_s0": "PPO + visit channel + heading, trained on 15x15 (0.994 on held-out 15x15)",
     "lstm_shaped_s0": "Recurrent PPO (LSTM), learned memory, trained on 9x9 (0.990 on held-out 9x9)",
     "visit_loop_s0": "PPO + visit channel + loop penalty, trained on 9x9 (0.92 on held-out 9x9)",
     "rew_shaped_s0": "PPO without memory, trained on 9x9 (0.67 on held-out 9x9), for comparison",
