@@ -6,9 +6,9 @@ Final course project for **CS 654: Reinforcement Learning**, San Diego State Uni
 
 | Member | Contributions |
 | --- | --- |
-| **Ania Lobsinger** | Code and preliminary results (Stage 2); Introduction of the final report |
+| **Ania Lobsinger** | Code and preliminary results; Introduction of the final report |
 | **Arturo Gourentchik** | Methods of the final report |
-| **Ezer Patlan** | Updated code and new results (Stage 3); Results and Conclusion of the final report |
+| **Ezer Patlan** | Updated code and new results; Results and Conclusion of the final report |
 
 All source files list the three authors in their header.
 
