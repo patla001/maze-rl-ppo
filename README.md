@@ -12,6 +12,29 @@ Final course project for **CS 654: Reinforcement Learning**, San Diego State Uni
 
 All source files list the three authors in their header.
 
+## Our best model (submitted for grading)
+
+**`runs/big15_last_s0/model.zip`** is the model we submit as our best agent.
+
+| | |
+| --- | --- |
+| Agent | PPO (Stable-Baselines3) with a small CNN, seed 0 |
+| Observation | 5x5 local view + visited-cell channel + heading (last move) + position and goal direction |
+| Reward | shaped reward (goal +10, wall -1, step -0.01, potential-based shaping) + loop penalty |
+| Training | 5 million steps on random 15x15 mazes (a new maze every episode) |
+| **Held-out success** (500 mazes never used in training, sampled actions) | **0.998 on 9x9, 0.996 on 11x11, 0.994 on 15x15** |
+| Held-out success with greedy actions | 0.958 on 9x9, 0.960 on 11x11, 0.952 on 15x15 |
+
+It is the best of all 54 models we trained on every maze size, and the "PPO + heading, trained on 15x15"
+agent in the final paper. Its settings and full evaluation are in `runs/big15_last_s0/final.json`.
+To watch it solve held-out mazes (no training needed), install the requirements (section 1) and run:
+
+```bash
+python demo.py --model big15_last_s0      # saves a GIF and an MP4 to demo_output/
+```
+
+A recording is in [demo/big15_last_s0_15x15.gif](demo/big15_last_s0_15x15.gif) ([MP4](demo/big15_last_s0_15x15.mp4)).
+
 ## What this project does
 
 An RL agent trained on a single fixed maze tends to memorize that maze instead of learning to navigate.
